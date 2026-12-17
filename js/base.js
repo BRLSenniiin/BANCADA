@@ -16,7 +16,7 @@ function render(){
   $('projs').replaceChildren(...[...new Set([...s.fichas,...s.tarefas,...(s.caixa||[])].map(f=>f.p).filter(Boolean))].map(p=>new Option(p)))
   $('captura').hidden=!(v==='ficha'&&s.ficha)
   $('pag').textContent=document.querySelector('[data-v="'+v+'"] .nome').textContent
-  $('pag-i').replaceChildren(icone(v==='caixa'?'caixa':'sessao'))
+  $('pag-i').replaceChildren(icone(v==='ficha'?'sessao':v))
   status();cron()
 }
 function anotar(){

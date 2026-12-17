@@ -13,7 +13,7 @@ function paraHoje(){
 $('view').addEventListener('click',e=>{
   const b=e.target.closest('button[data-c]');if(!b||parada)return
   const x=s.caixa.find(y=>String(y.id)===b.closest('[data-id]').dataset.id);if(!x)return
-  if(b.dataset.c==='ok')x.ok=!x.ok
+  if(b.dataset.c==='ok'){x.ok=!x.ok;x.feitoEm=x.ok?Date.now():0}
   else{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar?';return}s.caixa.splice(s.caixa.indexOf(x),1)}
   salvar();render()
 })
